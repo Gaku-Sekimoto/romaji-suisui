@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8ed">
+  <meta name="description" content="ひらがなを見て、ヘボン式のローマ字をゆびでなぞる練習アプリ。">
+  <title>ローマ字 すいすい</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">Aa</span>
+        <h1>ローマ字 すいすい</h1>
+      </div>
+      <button id="sound" class="quiet" type="button" aria-pressed="true" aria-label="おと">♪ おと</button>
+    </header>
+
+    <section class="chooser" aria-label="ひらがなを えらぶ">
+      <div class="chooser-head">
+        <h2>ひらがなを えらぼう</h2>
+        <div class="progress-controls">
+          <span id="progress"></span>
+          <button id="reset-progress" class="quiet" type="button" aria-haspopup="dialog" aria-label="れんしゅうの きろくを リセット">リセット</button>
+        </div>
+      </div>
+      <nav id="kana-list" class="kana-list" aria-label="あ から ん"></nav>
+    </section>
+
+    <section class="practice" aria-label="ローマ字の れんしゅう">
+      <div class="practice-head">
+        <button id="previous" class="quiet nav-button" type="button">まえ</button>
+        <h2 id="kana" aria-live="polite">あ</h2>
+        <button id="next" class="quiet nav-button" type="button">つぎ</button>
+      </div>
+      <div class="instructions">
+        <p>ひだりから、すうじの じゅんに なぞろう</p>
+        <button id="replay" class="quiet" type="button">かきじゅんを みる</button>
+      </div>
+      <div class="board-wrap">
+        <div id="board" class="board" role="group" aria-label="なぞる ローマ字"></div>
+        <div id="success" class="success" hidden>できた！</div>
+      </div>
+      <div class="actions">
+        <button id="clear" class="quiet" type="button">もういちど</button>
+        <button id="check" class="primary" type="button">できた！</button>
+      </div>
+      <p id="hint" class="hint" role="status"></p>
+    </section>
+  </main>
+  <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <h2 id="reset-title">きろくを リセットしますか？</h2>
+    <p id="reset-description">これまでの「できた！」の きろくが ぜんぶ きえます。</p>
+    <form method="dialog" class="reset-actions">
+      <button class="quiet" type="submit" autofocus>やめる</button>
+      <button id="confirm-reset" class="primary" type="button">リセットする</button>
+    </form>
+  </dialog>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+</body>
+</html>
